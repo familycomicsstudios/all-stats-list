@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AML Stats Viewer+</title>
+    <meta name="description" content="Player stats profile with cumulative RNG, Skill, and Total points over completion history." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+      <main class="app" id="app">
+        <section class="hero card">
+          <div class="hero-copy">
+            <p class="eyebrow">Player stats profile</p>
+            <h1>AML Stats Viewer+</h1>
+            <p class="lede">
+              Ordered by beat date, each completed mode advances the timeline by one step and updates cumulative RNG, Skill, and Total points.
+            </p>
+          </div>
+          <div class="controls">
+            <label for="userId">Player ID</label>
+            <div class="control-row">
+              <input id="userId" type="text" spellcheck="false" />
+              <button id="reloadBtn" type="button">Load profile</button>
+            </div>
+            <div class="series-toggles" role="group" aria-label="Chart series visibility">
+              <label class="toggle-chip">
+                <input id="toggleRng" type="checkbox" checked />
+                <span>RNG</span>
+              </label>
+              <label class="toggle-chip">
+                <input id="toggleSkill" type="checkbox" checked />
+                <span>Skill</span>
+              </label>
+              <label class="toggle-chip">
+                <input id="toggleTotal" type="checkbox" checked />
+                <span>Total</span>
+              </label>
+            </div>
+            <div class="range-controls">
+              <div class="range-header">
+                <span>Chart range</span>
+                <span id="rangeLabel">All completions</span>
+              </div>
+              <label class="range-field" for="rangeStart">
+                <span>Start</span>
+                <input id="rangeStart" type="range" min="0" max="0" step="1" value="0" />
+              </label>
+              <label class="range-field" for="rangeEnd">
+                <span>End</span>
+                <input id="rangeEnd" type="range" min="0" max="0" step="1" value="0" />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section id="statusCard" class="card status-card">
+          <div class="skeleton-line long"></div>
+          <div class="skeleton-line medium"></div>
+          <div class="skeleton-line short"></div>
+        </section>
+
+        <section id="summaryGrid" class="summary-grid"></section>
+
+        <section id="chartCard" class="card chart-card hidden">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Timeline</p>
+              <h2>Cumulative RNG, Skill, and Total points</h2>
+            </div>
+            <p id="chartMeta" class="meta"></p>
+          </div>
+          <div class="chart-wrap">
+            <svg id="chart" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-label="Player stats chart" role="img"></svg>
+            <div id="chartTooltip" class="chart-tooltip hidden" aria-live="polite"></div>
+          </div>
+          <div id="legend" class="legend"></div>
+        </section>
+
+        <section id="tableCard" class="card table-card hidden">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">All completions</p>
+              <h2>Full beaten-mode history</h2>
+            </div>
+          </div>
+          <div id="recentList" class="recent-list"></div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
